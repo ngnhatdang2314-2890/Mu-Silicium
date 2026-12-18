@@ -26,10 +26,13 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Build Dependencies & Mono
+      - name: Install Build Dependencies & NuGet
         run: |
           sudo apt-get update
-          sudo apt-get install -y nasm mono-complete nuget
+          sudo apt-get install -y nasm mono-complete curl
+          sudo curl -fsSL https://nuget.org -o /usr/local/bin/nuget.exe
+          printf '#!/bin/sh\nexec mono /usr/local/bin/nuget.exe "$@"\n' | sudo tee /usr/local/bin/nuget > /dev/null
+          sudo chmod +x /usr/local/bin/nuget
           chmod +x setup_env.sh
           ./setup_env.sh -p apt
 
