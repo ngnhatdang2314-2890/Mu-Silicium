@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       device:
-        description: 'Device codename (a30 or a50)'
+        description: 'Device codename (e.g., a30 or a50)'
         required: true
         default: 'a30'
         type: string
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Free Runner Disk Space (Keep dotnet & mono intact)
+      - name: Free Runner Disk Space (Keep dotnet!)
         run: |
           sudo rm -rf /opt/ghc /usr/local/share/boost
 
@@ -23,14 +23,10 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Mono & NuGet SSL Certificates
+      - name: Install Build Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y gnupg ca-certificates curl mono-complete ca-certificates-mono
-          sudo cert-sync /etc/ssl/certs/ca-certificates.crt
-
-      - name: Run Mu-Silicium Environment Setup
-        run: |
+          sudo apt-get install -y mono-complete ca-certificates-mono
           chmod +x setup_env.sh
           ./setup_env.sh -p apt
 
