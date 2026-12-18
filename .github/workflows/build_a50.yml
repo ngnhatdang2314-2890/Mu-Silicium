@@ -1,0 +1,32 @@
+name: Build Galaxy A50 UEFI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-a50:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free Disk Space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Dependencies
+        run: |
+          chmod +x setup_env.sh
+          ./setup_env.sh -p apt
+
+      - name: Build UEFI for a50
+        run: python3 build_uefi.py -d a50
+
+      - name: Upload UEFI Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: a50-uefi-image
+          path: Build/**/*.img
