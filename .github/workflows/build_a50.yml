@@ -1,32 +1,44 @@
-name: Build Galaxy A50 UEFI
+name: Build UEFI
 
 on:
   workflow_dispatch:
+    inputs:
+      device:
+        description: 'Device codename (e.g., a30 or a50)'
+        required: true
+        default: 'a30'
+        type: string
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
-  build-a50:
+  build:
     runs-on: ubuntu-latest
-    steps:
-      - name: Free Disk Space
-        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
 
-      - name: Checkout Repository
+    steps:
+      - name: Free Runner Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+
+      - name: Checkout Mu-Silicium
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      - name: Install Dependencies
+      - name: Install Build Dependencies
         run: |
           chmod +x setup_env.sh
           ./setup_env.sh -p apt
 
-      - name: Build UEFI for a50
-        run: python3 build_uefi.py -d a50
+      - name: Compile UEFI
+        run: |
+          python3 build_uefi.py -d ${{ github.event.inputs.device || 'a30' }}
 
-      - name: Upload UEFI Artifact
+      - name: Upload Compiled Image
         uses: actions/upload-artifact@v4
         with:
-          name: a50-uefi-image
-          path: Build/**/*.img
+          name: uefi-${{ github.event.inputs.device || 'a30' }}
+          path: |
+            Build/**/*.img
+            *.img
