@@ -26,12 +26,16 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Build Dependencies
+      - name: Install Build Dependencies & Mono
         run: |
+          sudo apt-get update
+          sudo apt-get install -y nasm mono-complete nuget
           chmod +x setup_env.sh
           ./setup_env.sh -p apt
 
       - name: Compile UEFI
+        env:
+          NASM_PREFIX: /usr/bin/
         run: |
           python3 build_uefi.py -d ${{ github.event.inputs.device || 'a30' }}
 
