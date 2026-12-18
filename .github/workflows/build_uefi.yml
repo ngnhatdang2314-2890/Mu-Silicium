@@ -23,6 +23,11 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Update Silicium-ACPI to Latest Main
+        run: |
+          git -C Silicium-ACPI fetch origin main
+          git -C Silicium-ACPI checkout origin/main
+
       - name: Install Build Dependencies
         run: |
           sudo apt-get update
