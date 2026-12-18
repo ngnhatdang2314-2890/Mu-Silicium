@@ -4,41 +4,37 @@ on:
   workflow_dispatch:
     inputs:
       device:
-        description: 'Device codename (e.g., a30 or a50)'
+        description: 'Device codename (a30 or a50)'
         required: true
         default: 'a30'
         type: string
-  push:
-    branches:
-      - main
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
-      - name: Free Runner Disk Space
+      - name: Free Runner Disk Space (Keep dotnet & mono intact)
         run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+          sudo rm -rf /opt/ghc /usr/local/share/boost
 
       - name: Checkout Mu-Silicium
         uses: actions/checkout@v4
         with:
           submodules: recursive
 
-      - name: Install Build Dependencies & NuGet
+      - name: Install Mono & NuGet SSL Certificates
         run: |
           sudo apt-get update
-          sudo apt-get install -y nasm mono-complete curl
-          sudo curl -fsSL https://nuget.org -o /usr/local/bin/nuget.exe
-          printf '#!/bin/sh\nexec mono /usr/local/bin/nuget.exe "$@"\n' | sudo tee /usr/local/bin/nuget > /dev/null
-          sudo chmod +x /usr/local/bin/nuget
+          sudo apt-get install -y gnupg ca-certificates curl mono-complete ca-certificates-mono
+          sudo cert-sync /etc/ssl/certs/ca-certificates.crt
+
+      - name: Run Mu-Silicium Environment Setup
+        run: |
           chmod +x setup_env.sh
           ./setup_env.sh -p apt
 
       - name: Compile UEFI
-        env:
-          NASM_PREFIX: /usr/bin/
         run: |
           python3 build_uefi.py -d ${{ github.event.inputs.device || 'a30' }}
 
