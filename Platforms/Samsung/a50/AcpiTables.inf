@@ -12,8 +12,8 @@
   ../../Silicium-ACPI/Platforms/Samsung/a10/S5E7885/DBG2.aslc
 
 [Binaries]
-  ASL|../../Silicium-ACPI/Platforms/Samsung/a10/Common/SSDT.aml
-  ASL|../../Silicium-ACPI/Platforms/Samsung/a10/S5E7885/DSDT_minimal.aml
+  ASL|SSDT.aml
+  ASL|DSDT_minimal.aml
 
 [Packages]
   ArmPkg/ArmPkg.dec
