@@ -10,10 +10,10 @@
   GTDT.aslc
   MADT.aslc
   DBG2.aslc
+  DSDT_minimal.asl
 
 [Binaries]
   ASL|SSDT.aml
-  ASL|DSDT_minimal.aml
 
 [Packages]
   ArmPkg/ArmPkg.dec
