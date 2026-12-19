@@ -31,7 +31,7 @@ jobs:
       - name: Install Build Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y mono-complete ca-certificates-mono
+          sudo apt-get install -y mono-complete ca-certificates-mono acpica-tools
           chmod +x setup_env.sh
           ./setup_env.sh -p apt
 
